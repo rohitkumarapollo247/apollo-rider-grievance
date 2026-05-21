@@ -338,6 +338,10 @@ body[data-lang="hi"] {
   animation: fade-in 0.18s ease-out;
 }
 
+.success-overlay[hidden] {
+  display: none;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
