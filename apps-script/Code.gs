@@ -27,21 +27,24 @@ var HEADERS = [
 ];
 
 function doPost(e) {
+  // Serialize concurrent writes so two simultaneous insertRowBefore(2) calls
+  // can't collide and produce a corrupt row.
+  var lock = LockService.getDocumentLock();
   try {
+    lock.waitLock(5000);
+
     var payload = parsePayload_(e);
     var clean = validateAndClean_(payload);
 
     var sheet = getOrCreateSheet_();
     var ipHash = "";
     try {
-      // Best-effort: Apps Script doesn't directly expose client IP for web apps,
-      // but if a caller passes through a header value we can hash it.
       if (e && e.parameter && e.parameter._ip) {
         ipHash = hashShort_(String(e.parameter._ip));
       }
     } catch (_) {}
 
-    sheet.appendRow([
+    var row = [
       new Date(),
       clean.fullName,
       "'" + clean.mobile, // leading apostrophe = force text in Sheets, preserves leading digits
@@ -51,12 +54,34 @@ function doPost(e) {
       clean.pageUrl,
       clean.userAgent,
       ipHash
-    ]);
+    ];
+
+    // Insert newest grievance directly under the header, pushing older rows down.
+    sheet.insertRowBefore(2);
+    sheet.getRange(2, 1, 1, row.length).setValues([row]);
 
     return jsonResponse_({ ok: true });
   } catch (err) {
     return jsonResponse_({ ok: false, error: String(err && err.message || err) });
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
   }
+}
+
+/**
+ * One-time helper: re-sort the existing sheet so newest is on top.
+ * Run this once manually from the Apps Script editor (select the function
+ * in the toolbar dropdown → click ▶ Run) after switching to top-insert.
+ * Safe to re-run; idempotent.
+ */
+function sortSheetByTimestampDesc() {
+  var sheet = getOrCreateSheet_();
+  var lastRow = sheet.getLastRow();
+  var lastCol = sheet.getLastColumn();
+  if (lastRow < 3) return; // header + 0 or 1 data rows → nothing to sort
+  sheet
+    .getRange(2, 1, lastRow - 1, lastCol)
+    .sort({ column: 1, ascending: false });
 }
 
 function doGet() {
