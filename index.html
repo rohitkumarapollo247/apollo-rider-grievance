@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e02424" />
+    <title>Apollo 247 Rider Grievance Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card" role="region" aria-labelledby="formTitle">
+        <header class="card__header">
+          <div class="brand">
+            <div class="brand__logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5.5" cy="17.5" r="3.5" />
+                <circle cx="18.5" cy="17.5" r="3.5" />
+                <path d="M15 6h3l1.5 4.5L22 14" />
+                <path d="M5.5 17.5 9 8h6l3 9.5" />
+                <path d="M9 8l-1.5-2H4" />
+              </svg>
+            </div>
+            <div class="brand__text">
+              <h1 id="formTitle" class="brand__title" data-i18n="title">Apollo 247 Rider Grievance Form</h1>
+              <p class="brand__subtitle" data-i18n="subtitle">Share your concern — we're here to help</p>
+            </div>
+          </div>
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" class="lang-toggle__btn is-active" data-lang="en">EN</button>
+            <button type="button" class="lang-toggle__btn" data-lang="hi">हिं</button>
+          </div>
+        </header>
+
+        <p class="required-note">
+          <span data-i18n="requiredNotePrefix">Fields marked</span>
+          <span class="required-star">*</span>
+          <span data-i18n="requiredNoteSuffix">are required.</span>
+        </p>
+
+        <form id="grievanceForm" class="form" novalidate>
+          <div class="field">
+            <label for="fullName" class="field__label">
+              <span data-i18n="fullName">Full Name</span>
+              <span class="required-star">*</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-wrap__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                autocomplete="name"
+                required
+                maxlength="80"
+                data-i18n-placeholder="fullNamePlaceholder"
+                placeholder="Enter your name"
+              />
+            </div>
+            <p class="field__error" data-error-for="fullName"></p>
+          </div>
+
+          <div class="field">
+            <label for="mobile" class="field__label">
+              <span data-i18n="mobile">Mobile Number</span>
+              <span class="required-star">*</span>
+            </label>
+            <div class="input-wrap">
+              <span class="input-wrap__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                </svg>
+              </span>
+              <input
+                type="tel"
+                id="mobile"
+                name="mobile"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                data-i18n-placeholder="mobilePlaceholder"
+                placeholder="e.g. 9876543210"
+              />
+            </div>
+            <p class="field__error" data-error-for="mobile"></p>
+          </div>
+
+          <div class="field">
+            <label for="city" class="field__label">
+              <span data-i18n="city">City</span>
+              <span class="required-star">*</span>
+            </label>
+            <div class="input-wrap input-wrap--select">
+              <span class="input-wrap__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s-7-7.6-7-13a7 7 0 1 1 14 0c0 5.4-7 13-7 13z" />
+                  <circle cx="12" cy="9" r="2.5" />
+                </svg>
+              </span>
+              <select id="city" name="city" required>
+                <option value="" disabled selected data-i18n="cityPlaceholder">Select your city</option>
+              </select>
+              <span class="input-wrap__chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+            <p class="field__error" data-error-for="city"></p>
+          </div>
+
+          <div class="field">
+            <label for="grievance" class="field__label">
+              <span data-i18n="grievance">Grievance / Reason</span>
+              <span class="required-star">*</span>
+            </label>
+            <div class="input-wrap input-wrap--textarea">
+              <span class="input-wrap__icon input-wrap__icon--top" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z" />
+                </svg>
+              </span>
+              <textarea
+                id="grievance"
+                name="grievance"
+                rows="4"
+                maxlength="300"
+                required
+                data-i18n-placeholder="grievancePlaceholder"
+                placeholder="Describe your grievance or concern..."
+              ></textarea>
+            </div>
+            <div class="field__meta">
+              <p class="field__error" data-error-for="grievance"></p>
+              <p class="char-count"><span id="grievanceCount">0</span>/300</p>
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2 11 13" />
+              <path d="M22 2 15 22l-4-9-9-4 20-7z" />
+            </svg>
+            <span data-i18n="submit">Submit Form</span>
+          </button>
+
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <div class="success-overlay" id="successOverlay" hidden>
+        <div class="success-card" role="alertdialog" aria-labelledby="successTitle">
+          <div class="success-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </div>
+          <h2 id="successTitle" class="success-card__title" data-i18n="successTitle">Thank you!</h2>
+          <p class="success-card__msg" data-i18n="successMsg">
+            Your grievance has been recorded. Our team will reach out shortly.
+          </p>
+          <button type="button" class="success-card__btn" id="successCloseBtn" data-i18n="successClose">
+            Submit another
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
